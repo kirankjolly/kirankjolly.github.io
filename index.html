@@ -341,6 +341,77 @@
       <h2 class="section-title wow flipInX" data-wow-delay="0.4s">My Remarkable Works</h2>
 
       <div class="exp-container">
+        <table class="wow fadeInUp" data-wow-delay="0.2s" class=24 border=0 cellspacing=0 cellpadding=0 width=100%
+          style='margin-left:-6.0pt;border-collapse:collapse'>
+          <tr style='height:17.0pt'>
+            <td width=162 valign=top style='width:121.45pt;border:solid silver 1.0pt;
+                        border-right:none;background:#E6E6E6;padding:.05in 5.75pt .05in 5.75pt;
+                        height:17.0pt'>
+              <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><b><span lang=EN-GB
+                    style='font-size:10.0pt;font-family:"Verdana",sans-serif; color: black;'>27. </span></b></p>
+            </td>
+            <td width=477 valign=top style='width:357.85pt;border:solid silver 1.0pt;
+                        padding:.05in 5.75pt .05in 5.75pt;height:17.0pt'>
+              <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><b><span lang=EN-GB
+                    style='font-size:10.0pt;font-family:"Verdana",sans-serif; color: black;'>AI Knowledge Assistant</span></b></p>
+            </td>
+          </tr>
+          <tr>
+            <td width=162 valign=top style='width:121.45pt;border-top:none;border-left:
+                        solid silver 1.0pt;border-bottom:solid silver 1.0pt;border-right:none;
+                        background:#E6E6E6;padding:.05in 5.75pt .05in 5.75pt'>
+              <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><b><span lang=EN-GB style='font-size:10.0pt;font-family:"Verdana",sans-serif;
+                        color:black'>    Technologies</span></b></p>
+            </td>
+            <td width=477 valign=top style='width:357.85pt;border:solid silver 1.0pt;
+                        border-top:none;padding:.05in 5.75pt .05in 5.75pt'>
+              <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><b><span lang=EN-GB
+                    style='font-size:10.0pt;font-family:"Verdana",sans-serif; color: black;'>Python, FastAPI, LangGraph, LangChain, Angular, Java, OpenAI GPT-4o, OpenAI text-embedding-3-small, Qdrant, Redis, PostgreSQL, Docker, Kubernetes, Stackit, LangSmith, Pydantic, Uvicorn, Swagger UI, Kubernetes Ingress, JWT, OpenAPI, Retrieval Augmented Generation (RAG)</span></b></p>
+            </td>
+          </tr>
+          <tr>
+            <td width=162 valign=top style='width:121.45pt;border-top:none;border-left:
+                        solid silver 1.0pt;border-bottom:solid silver 1.0pt;border-right:none;
+                        background:#E6E6E6;padding:.05in 5.75pt .05in 5.75pt'>
+              <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><b><span lang=EN-GB style='font-size:10.0pt;font-family:"Verdana",sans-serif;
+                        color:black'>    Description</span></b></p>
+            </td>
+            <td width=477 valign=top style='width:357.85pt;border:solid silver 1.0pt;
+                                    border-top:none;padding:.05in 5.75pt .05in 5.75pt'>
+              <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span lang=EN-GB
+                  style='font-size:10.0pt;font-family:"Verdana",sans-serif; color: black;'>An enterprise AI Knowledge Assistant
+                  integrated into an existing Angular and Java platform, enabling employees to query company documents through a
+                  natural language chat interface with
+                  role-based answer filtering.
+                  <br />
+                  The Python FastAPI backend is orchestrated by a LangGraph StateGraph — an explicit, auditable state machine
+                  with typed state, named nodes, and conditional edges. Every request passes
+                  through JWT authentication backed by bcrypt password hashing, a sliding window rate limiter, and five
+                  sequential guardrail layers including regex-based prompt injection detection and an
+                  off-domain filter before any LLM call is made.
+                  <br />
+                  Document retrieval uses RAG with sentence window expansion — small chunks are embedded with OpenAI's
+                  text-embedding model and stored in Qdrant with permission metadata. At query time, a
+                  WHERE clause on the access_level field filters the vector search before results enter memory, enforcing a
+                  three-tier RBAC model (public, manager, confidential) at the database level
+                  rather than the application layer. Matched chunks are expanded to include neighboring chunks from the same
+                  document and overlapping windows are merged, giving the LLM wider readable
+                  passages while preserving retrieval precision.
+                  <br />
+                  A ReAct agent classifies every query and routes it — document questions go to the RAG path, structured
+                  requests go to a tool path backed by PostgreSQL. Company-specific tools handle
+                  bonus calculations with tax estimates, named HR policy lookups, and document summaries, each with a permission
+                  check before execution. After generation, a second LLM call acts as a
+                  grounding judge, replacing any answer not supported by the retrieved context with a safe fallback before it
+                  reaches the user. Full distributed tracing is provided by LangSmith. Deployed
+                  on Stackit with Kubernetes, rolling deployments, and stateless pods sharing Redis for session memory and rate
+                  limit state.</span></p>
+            </td>
+          </tr>
+        </table>
+        
+        <p class=MsoNormal style='margin-bottom:6.0pt;border:none'><span lang=EN-GB
+            style='font-size:10.0pt;line-height:115%;font-family:"Verdana",sans-serif; color: black;'>&nbsp;</span></p>
 
         <table class="wow fadeInUp" data-wow-delay="0.2s" class=24 border=0 cellspacing=0 cellpadding=0 width=100%
           style='margin-left:-6.0pt;border-collapse:collapse'>
