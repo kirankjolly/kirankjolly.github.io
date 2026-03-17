@@ -25,8 +25,8 @@
   <link rel="stylesheet" type="text/css" href="assets/css/nivo-lightbox.css">
   <!-- Animate -->
   <link rel="stylesheet" type="text/css" href="assets/css/animate.css">
-  <!-- Main Style -->
-  <link rel="stylesheet" type="text/css" href="assets/css/main.css">
+  <!-- Theme V1: Neon Nebula -->
+  <link rel="stylesheet" type="text/css" href="assets/css/theme-v1.css">
   <!-- Responsive Style -->
   <link rel="stylesheet" type="text/css" href="assets/css/responsive.css">
 
@@ -171,8 +171,7 @@
         <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
           <div class="profile-wrapper wow fadeInRight" data-wow-delay="0.3s">
             <h3>Hello!</h3>
-            <p>A highly motivated software engineer with strong expertise in full-stack development, cloud-native
-              systems, modern application architecture and a growing focus on AI-enabled application development.</p>
+            <p>Senior full-stack engineer with 15+ years building production systems across mobile, cloud-native, and enterprise domains. Currently leading AI-enabled application development — architecting LangGraph-orchestrated RAG pipelines, agentic backends, and scalable microservices that connect real users to intelligent systems.</p>
             <div class="about-profile">
               <ul class="admin-profile">
                 <li><span class="pro-title"> Name </span> <span class="pro-detail">Kiran K J</span></li>
@@ -379,33 +378,10 @@
             <td width=477 valign=top style='width:357.85pt;border:solid silver 1.0pt;
                                     border-top:none;padding:.05in 5.75pt .05in 5.75pt'>
               <p class=MsoNormal style='margin-bottom:0in;line-height:normal'><span lang=EN-GB
-                  style='font-size:10.0pt;font-family:"Verdana",sans-serif; color: black;'>An enterprise AI Knowledge Assistant
-                  integrated into an existing Angular and Java platform, enabling employees to query company documents through a
-                  natural language chat interface with
-                  role-based answer filtering.
-                  <br />
-                  The Python FastAPI backend is orchestrated by a LangGraph StateGraph — an explicit, auditable state machine
-                  with typed state, named nodes, and conditional edges. Every request passes
-                  through JWT authentication backed by bcrypt password hashing, a sliding window rate limiter, and five
-                  sequential guardrail layers including regex-based prompt injection detection and an
-                  off-domain filter before any LLM call is made.
-                  <br />
-                  Document retrieval uses RAG with sentence window expansion — small chunks are embedded with OpenAI's
-                  text-embedding model and stored in Qdrant with permission metadata. At query time, a
-                  WHERE clause on the access_level field filters the vector search before results enter memory, enforcing a
-                  three-tier RBAC model (public, manager, confidential) at the database level
-                  rather than the application layer. Matched chunks are expanded to include neighboring chunks from the same
-                  document and overlapping windows are merged, giving the LLM wider readable
-                  passages while preserving retrieval precision.
-                  <br />
-                  A ReAct agent classifies every query and routes it — document questions go to the RAG path, structured
-                  requests go to a tool path backed by PostgreSQL. Company-specific tools handle
-                  bonus calculations with tax estimates, named HR policy lookups, and document summaries, each with a permission
-                  check before execution. After generation, a second LLM call acts as a
-                  grounding judge, replacing any answer not supported by the retrieved context with a safe fallback before it
-                  reaches the user. Full distributed tracing is provided by LangSmith. Deployed
-                  on Stackit with Kubernetes, rolling deployments, and stateless pods sharing Redis for session memory and rate
-                  limit state.</span></p>
+                  style='font-size:10.0pt;font-family:"Verdana",sans-serif; color: black;'>Enterprise AI Knowledge Assistant overlaid on an existing Angular and Java platform via a new Python FastAPI backend. An 8-node LangGraph StateGraph orchestrates every request through an explicit, auditable pipeline: JWT auth with per-request PostgreSQL role re-fetch, 5-layer guardrails (empty check, length cap, prompt injection regex across 12 attack patterns, off-domain filter, post-generation grounding check), AI classifier routing to either a RAG path or a ReAct tool path, GPT-4o generation, LLM-as-judge grounding validation, and citation formatting.
+                  RAG path: queries are embedded with OpenAI text-embedding and searched against Qdrant with a WHERE clause on access_level — enforcing three-tier RBAC (public, manager, confidential) at the vector database level, never the application layer. Matched chunks are sentence-window expanded and overlapping windows merged before generation.
+                  Tool path: the ReAct agent calls company-specific tools (bonus calculator with tax estimate, HR policy lookup, document summariser, role-filtered document list) — each with a pre-execution permission check as a second RBAC layer independent of Qdrant.
+                  After generation, the grounding judge replaces any unsupported answer with a safe fallback before it reaches the user. Sessions and sliding-window rate limits are shared across stateless pods via Redis. Deployed on Stackit Kubernetes with rolling zero-downtime releases. Full per-step LangSmith tracing on every LLM call.</span></p>
             </td>
           </tr>
         </table>
@@ -2790,6 +2766,7 @@
   <script src="assets/js/nivo-lightbox.js"></script>
   <script src="assets/js/jquery.slicknav.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/modern-theme.js"></script>
   <script src="assets/js/form-validator.min.js"></script>
   <script src="assets/js/contact-form-script.min.js"></script>
   <script src="assets/js/map.js"></script>
